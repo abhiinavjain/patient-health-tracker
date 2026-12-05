@@ -1,5 +1,7 @@
 # Automatic HTTPS (Let's Encrypt) for SITE_ADDRESS, e.g. 13-54-1-2.sslip.io
 {$SITE_ADDRESS} {
 	encode zstd gzip
+	# HSTS is set here (not in Next.js) because Caddy owns TLS; Next reads env at build time.
+	header Strict-Transport-Security "max-age=63072000; includeSubDomains"
 	reverse_proxy web:3000
 }

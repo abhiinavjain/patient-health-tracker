@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/abhiinavjain/patient-health-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/abhiinavjain/patient-health-tracker/actions/workflows/ci.yml)
 
-**Live demo:** _coming soon_ (see [docs/DEPLOY.md](docs/DEPLOY.md)) · one-click demo logins for clinician, patient and admin.
+**Live demo:** https://13-238-137-160.sslip.io (AWS EC2, Sydney; see [deploy/aws](deploy/aws/README.md)) · one-click demo logins for clinician, patient and admin.
 
 A centralised, longitudinal health record with **explainable ML risk predictions**. Every consultation updates the patient's history as structured data: visits, diagnoses, vitals, labs and medications. Three calibrated models turn that history into risk scores that clinicians can act on.
 
