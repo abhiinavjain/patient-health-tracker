@@ -1,0 +1,5 @@
+# Automatic HTTPS (Let's Encrypt) for SITE_ADDRESS, e.g. 13-54-1-2.sslip.io
+{$SITE_ADDRESS} {
+	encode zstd gzip
+	reverse_proxy web:3000
+}
