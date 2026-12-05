@@ -1,0 +1,18 @@
+# Origin mode behind CloudFront: CloudFront terminates HTTPS and calls this server over HTTP on port 80.
+# Requests without CloudFront's secret header are refused, so the origin can't be used directly
+# (the security group also only admits CloudFront's IP ranges).
+{
+	auto_https off
+}
+
+:80 {
+	@cloudfront header X-Origin-Verify {$ORIGIN_SECRET}
+	handle @cloudfront {
+		encode zstd gzip
+		header Strict-Transport-Security "max-age=63072000; includeSubDomains"
+		reverse_proxy web:3000 {
+			header_up X-Forwarded-Proto https
+		}
+	}
+	respond "Forbidden" 403
+}

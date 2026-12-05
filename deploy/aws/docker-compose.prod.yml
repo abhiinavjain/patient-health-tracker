@@ -32,8 +32,10 @@ services:
       - "443:443"
     environment:
       SITE_ADDRESS: ${SITE_ADDRESS:?run setup.sh}
+      ORIGIN_SECRET: ${ORIGIN_SECRET:-}
     volumes:
-      - ./deploy/aws/Caddyfile:/etc/caddy/Caddyfile:ro
+      # Caddyfile = direct HTTPS (Let's Encrypt); Caddyfile.cloudfront = HTTP origin behind CloudFront
+      - ./deploy/aws/${CADDYFILE:-Caddyfile}:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
